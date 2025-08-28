@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokoPakedi</title>
+    <link rel="stylesheet" href="css/bootstrap.min.css">
+</head>
+ <style>
+    .counter {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    input {
+      width: 50px;
+      text-align: center;
+    }
+    .counter { display: flex; align-items: center; gap: 5px; margin: 10px 0; }
+    input { width: 50px; text-align: center; }
+    .price { font-weight: bold; color: green; }
+    .stock { color: orange; }
+  </style>
+<body>
+<div class="container-fluid bg-white border-bottom shadow-sm p-3 mb-3">
+    <div class="row align-items-center">
+        <div class="col-md-3 d-flex align-items-center">
+            <img src="images/logo.png" alt="Logo TokoPakedi" width="30" height="30" class="" id="logo">
+            <span class="m-3 text-success" style="font-size: larger;"><b>TokoPakedi</b></span>
+        </div>
+        <div class="col-md-6">
+            <input type="text" class="form-control " placeholder="Cari di Tokopedia">
+        </div>
+        <div class="col-md-3 d-flex justify-content-end">
+            <button type="button" class="btn btn-outline-success ">Masuk</button>
+            <button type="button" class="btn btn-success ms-2">Daftar</button>  
+        </div>
+    </div>
+</div>
+
+<div class="container ">
+  <div class="row">
+    <div class="col">
+        <img src="images/laptop1.jpg" alt="">
+        <div class="container text-center">
+          <div class="row align-items-center">
+            <div class="col">
+              <img src="images/laptop1.jpg" alt="" width="100%" height="100%" class="border border-3 border-dark">
+            </div>
+            <div class="col">
+              <img src="images/laptop2.jpg" alt=""  width="100%" height="100%" class="border border-3 border-dark" id="laptop2-image" style="cursor: pointer;">
+            </div>
+            <div class="col">
+              <img src="images/laptop3.jpg" alt="" width="100%" height="100%" class="border border-3 border-dark">
+            </div>
+          </div>
+        </div>
+    </div>
+
+    <div class="col">
+        <h3 class="mt-2">Asus Zenbook Pro DUO UX482 Touch i7 1165G7 14.0 FHD 8GB 512GB ssd W10 - SSD 1TB, 8 gb</h3>
+        <h5>Terjual 10 &star; "5(4 Rating)</h5>
+        <br>
+        <h1>Rp 19.000.000</h1>
+        <hr>
+        <h5>Pilih Ukuran:</h5>
+        <button class="btn btn-outline-success m-1" id="clickme">SSD 1 TB</button>
+        <button class="btn btn-success m-1" id="clickme1">SSD 512 GB</button>
+        <hr>
+        <span>Etalase: ASUS NB SLiM / SEMi SLiM Laptop 
+        <strong>ASUS ZENBOOK DUO TOUCH UX482EA i7 1165G7</strong><br> <br>
+
+        <span>ASUS ZenBook Duo 14 UX482EA</span><br>
+        <span>Intel Evo Platform</span><br>
+        <span>Intel Core i7-1165G7,</span><br>
+        <span>14” FHD NanoEdge Touch Display,</span><br>
+        <span>VGA Intel Iris Xe Graphics</span><br>
+        <span>8GB LPDDR4X Onboard,</span><br>
+        <span>512GB / 1TB PCIe SSD,</span><br>
+        <span>Innovative ScreenPad Plus,</span><br>
+        <span>Windows 10 upgrade able WINDOWS 11</span><br><br>
+
+        <span>KELENGKAPAN :</span>
+        <span>UNIT</span><br>
+        <span>CHARGER</span><br>
+        <span>DUS</span><br>
+        <span>TAS LAPTOP</span><br><br>
+
+        <span class="text-warning">NEW 100% Original</span>
+        <br>
+        <span>
+          Garansi Distributor @1Thn
+
+        </span>
+    </div>
+
+    <div class="col border border-success p-3 rounded-3 bg-body-secondary mt-2">
+      <h4>Atur jumlah dan catatan</h4>
+      <h1>SSD 512 GB,8 GB</h1>
+     <div class="counter align-items-center text-center ms-5">
+  <button class="minus" id="mines">-</button>
+  <input type="text" id="number" value="1" readonly>
+  <button class="plus" id="plus">+</button>
+</div>
+      <br>
+<h5>Stok: <span class="text-warning">Sisa 6</span></h5>
+<h5>Subtotal : <span class="text-success">Rp 19.000.000</span></h5>
+<hr>
+<div class="container text-center">
+  <div class="row align-items-center">
+    <div class="col">
+      <button class="btn btn-outline-success w-100"><b>Beli Langsung</b></button>
+    </div>
+    <div class="col">
+     <Button class="btn btn-success w-100"><b>+ Keranjang</b></Button>
+    </div>
+  </div>
+</div>
+  </div>
+</div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/jquery.js"></script>
+<script src="js/bootstrap.bundle.min.js"></script>
+<script>
+$(document).ready(function() {
+  let pricePerUnit = 19000000; // harga satuan
+  let stock = 6; // stok max
+  
+  function updateSubtotal(qty) {
+    let total = qty * pricePerUnit;
+    // Target the subtotal element correctly
+    $("h5:contains('Subtotal') .text-success").text("Rp " + total.toLocaleString("id-ID"));
+  }
+
+  $(".plus").click(function() {
+    let qty = parseInt($("#number").val());
+    if(qty < stock) {
+      qty++;
+      $("#number").val(qty);
+      updateSubtotal(qty);
+    }
+  });
+
+  $(".minus").click(function() {
+    let qty = parseInt($("#number").val());
+    if(qty > 1) {b
+      qty--;
+      $("#number").val(qty);
+      updateSubtotal(qty);
+    }
+  });
+  
+  // Initialize subtotal on page load
+  updateSubtotal(1);
+});
+</script>
+</body>
+</html>
